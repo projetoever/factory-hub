@@ -1,0 +1,27 @@
+{
+  "name": "factory-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mapa industrial navegável e gestão contextual de ativos.",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @factory-hub/web",
+    "dev:web": "npm run dev --workspace @factory-hub/web",
+    "dev:api": "npm run dev --workspace @factory-hub/api",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "check": "npm run typecheck && npm run test && npm run build",
+    "db:generate": "npm run db:generate --workspace @factory-hub/api",
+    "db:migrate": "npm run db:migrate --workspace @factory-hub/api",
+    "db:seed": "npm run db:seed --workspace @factory-hub/api"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "vite": "5.4.21"
+  }
+}

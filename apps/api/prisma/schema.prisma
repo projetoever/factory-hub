@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AssetKind {
+  PLANT
+  MACHINE
+  MODULE
+  AREA
+  EQUIPMENT
+  COMPONENT
+  LOCATION
+  PANEL
+}
+
+enum DataStatus {
+  CONFIRMED
+  PARTIAL
+  DEMONSTRATIVE
+  PENDING
+}
+
+model Asset {
+  id          String       @id @default(cuid())
+  externalId  String       @unique
+  name        String
+  tag         String?      @unique
+  kind        AssetKind
+  dataStatus  DataStatus   @default(PENDING)
+  description String?
+  parentId    String?
+  parent      Asset?       @relation("AssetHierarchy", fields: [parentId], references: [id])
+  children    Asset[]      @relation("AssetHierarchy")
+  relationsAsSource AssetRelation[] @relation("RelationSource")
+  relationsAsTarget AssetRelation[] @relation("RelationTarget")
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([parentId])
+  @@index([kind])
+}
+
+model AssetRelation {
+  id          String   @id @default(cuid())
+  type        String
+  description String?
+  sourceId    String
+  targetId    String
+  source      Asset    @relation("RelationSource", fields: [sourceId], references: [id], onDelete: Cascade)
+  target      Asset    @relation("RelationTarget", fields: [targetId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+
+  @@unique([type, sourceId, targetId])
+  @@index([sourceId])
+  @@index([targetId])
+}
+
+model LayoutVersion {
+  id          String   @id @default(cuid())
+  contextId   String
+  version     Int
+  payload     Json
+  publishedBy String
+  createdAt   DateTime @default(now())
+
+  @@unique([contextId, version])
+  @@index([contextId])
+}
+
