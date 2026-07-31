@@ -1,6 +1,8 @@
-export type ViewMode = 'machine' | 'mezzanine';
+export type ViewMode = 'building' | 'machine' | 'mezzanine';
 
 export type AssetKind =
+  | 'plant'
+  | 'building'
   | 'machine'
   | 'module'
   | 'area'
@@ -28,3 +30,11 @@ export interface PanelSummary {
   symbols: Array<'drive' | 'plc' | 'protection' | 'safety' | 'power'>;
 }
 
+export interface BuildingMachineLayout {
+  assetId: string;
+  column: 1 | 2 | 3;
+  row: 1 | 2 | 3;
+  hasFilter?: boolean;
+  packagers: 0 | 1 | 2;
+  compact?: boolean;
+}

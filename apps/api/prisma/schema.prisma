@@ -9,6 +9,7 @@ datasource db {
 
 enum AssetKind {
   PLANT
+  BUILDING
   MACHINE
   MODULE
   AREA
@@ -71,4 +72,3 @@ model LayoutVersion {
   @@unique([contextId, version])
   @@index([contextId])
 }
-

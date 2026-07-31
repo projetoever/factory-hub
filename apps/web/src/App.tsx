@@ -1,22 +1,23 @@
 import { useMemo, useState } from 'react';
 import { AssetTree } from './components/AssetTree';
+import { BuildingMap } from './components/BuildingMap';
 import { DetailsPanel } from './components/DetailsPanel';
 import { MachineMap } from './components/MachineMap';
 import { MezzanineView } from './components/MezzanineView';
 import { TopBar } from './components/TopBar';
-import { findAsset, machine37, panels } from './data/factory';
+import { buildingMachines, findAsset, panels, pilotPlant } from './data/factory';
 import type { ViewMode } from './types';
 
 export default function App() {
-  const [view, setView] = useState<ViewMode>('machine');
-  const [selectedAssetId, setSelectedAssetId] = useState('maker');
+  const [view, setView] = useState<ViewMode>('building');
+  const [selectedAssetId, setSelectedAssetId] = useState('building-1');
   const [selectedPanelId, setSelectedPanelId] = useState<string>();
   const [navigationOpen, setNavigationOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [editMode, setEditMode] = useState(false);
 
   const selectedAsset = useMemo(
-    () => (detailsOpen ? findAsset(machine37, selectedAssetId) : undefined),
+    () => (detailsOpen ? findAsset(pilotPlant, selectedAssetId) : undefined),
     [detailsOpen, selectedAssetId],
   );
   const selectedPanel = useMemo(
@@ -30,6 +31,22 @@ export default function App() {
       return;
     }
 
+    if (assetId === 'pilot-plant' || assetId === 'building-1') {
+      changeView('building');
+      return;
+    }
+
+    if (assetId === 'm37') {
+      changeView('machine');
+      return;
+    }
+
+    if (buildingMachines.some((machine) => machine.id === assetId)) {
+      setView('building');
+    } else {
+      setView('machine');
+    }
+
     setSelectedAssetId(assetId);
     setSelectedPanelId(undefined);
     setDetailsOpen(true);
@@ -40,7 +57,22 @@ export default function App() {
     setView(nextView);
     setDetailsOpen(false);
     setNavigationOpen(false);
-    if (nextView === 'machine') setEditMode(false);
+    if (nextView !== 'mezzanine') setEditMode(false);
+
+    if (nextView === 'building') {
+      setSelectedAssetId('building-1');
+      setSelectedPanelId(undefined);
+    }
+
+    if (nextView === 'machine') {
+      setSelectedAssetId('m37');
+      setSelectedPanelId(undefined);
+    }
+
+    if (nextView === 'mezzanine') {
+      setSelectedAssetId('mezanino-eletrico');
+      setSelectedPanelId(undefined);
+    }
   }
 
   function openMezzanine() {
@@ -60,7 +92,7 @@ export default function App() {
     <div className="app-shell">
       <TopBar onToggleNavigation={() => setNavigationOpen(true)} />
       <AssetTree
-        root={machine37}
+        root={pilotPlant}
         selectedId={selectedPanelId ?? selectedAssetId}
         view={view}
         navigationOpen={navigationOpen}
@@ -73,26 +105,42 @@ export default function App() {
         <div className="page-heading">
           <div>
             <span className="breadcrumb">
-              Planta piloto <i>/</i> Máquina 37 <i>/</i> {view === 'machine' ? 'Visão geral' : 'Mezanino elétrico'}
+              Planta piloto <i>/</i> Prédio 1
+              {view !== 'building' ? <><i>/</i> Máquina 37</> : null}
+              {view === 'mezzanine' ? <><i>/</i> Mezanino elétrico</> : null}
             </span>
-            <h1>{view === 'machine' ? 'Mapa da Máquina 37' : 'Mapa elétrico do Maker'}</h1>
+            <h1>
+              {view === 'building'
+                ? 'Mapa geral do Prédio 1'
+                : view === 'machine'
+                  ? 'Mapa da Máquina 37'
+                  : 'Mapa elétrico do Maker'}
+            </h1>
             <p>
-              {view === 'machine'
-                ? 'Explore a linha Haina por módulo e consulte o contexto inicial dos ativos.'
-                : 'Selecione um painel para abrir suas informações laterais.'}
+              {view === 'building'
+                ? 'Navegue pelo croqui provisório e abra o detalhamento disponível da M37.'
+                : view === 'machine'
+                  ? 'Explore a linha Haina por módulo e consulte o contexto inicial dos ativos.'
+                  : 'Selecione um painel para abrir suas informações laterais.'}
             </p>
           </div>
           <div className="pilot-badge">
             <span>Base</span>
-            <strong>0.1</strong>
+            <strong>0.2</strong>
           </div>
         </div>
 
-        {view === 'machine' ? (
+        {view === 'building' ? (
+          <BuildingMap
+            selectedId={selectedAssetId}
+            onSelectMachine={selectAsset}
+          />
+        ) : view === 'machine' ? (
           <MachineMap
             selectedId={selectedAssetId}
             onSelect={selectAsset}
             onOpenMezzanine={openMezzanine}
+            onBack={() => changeView('building')}
           />
         ) : (
           <MezzanineView

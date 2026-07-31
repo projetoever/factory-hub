@@ -1,4 +1,5 @@
 import {
+  ArrowLeft,
   Boxes,
   ChevronRight,
   CircuitBoard,
@@ -12,6 +13,7 @@ interface MachineMapProps {
   selectedId: string;
   onSelect: (assetId: string) => void;
   onOpenMezzanine: () => void;
+  onBack: () => void;
 }
 
 function FilterStation({ selected, onSelect }: { selected: boolean; onSelect: () => void }) {
@@ -187,11 +189,16 @@ function MakerStation({
   );
 }
 
-export function MachineMap({ selectedId, onSelect, onOpenMezzanine }: MachineMapProps) {
+export function MachineMap({ selectedId, onSelect, onOpenMezzanine, onBack }: MachineMapProps) {
   return (
-    <section className="map-surface" aria-label="Mapa da Máquina 37">
+    <section className="map-surface machine-map-surface" aria-label="Mapa da Máquina 37">
       <div className="map-grid" />
       <div className="orientation orientation-top">Fluxo físico da linha</div>
+
+      <button className="back-button machine-map-back" type="button" onClick={onBack}>
+        <ArrowLeft size={17} />
+        Voltar ao Prédio 1
+      </button>
 
       <div className="machine-outline">
         <div className="machine-header">
