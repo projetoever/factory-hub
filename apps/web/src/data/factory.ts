@@ -1,4 +1,4 @@
-import type { Asset, PanelSummary } from '../types';
+import type { Asset, BuildingMachineLayout, PanelSummary } from '../types';
 
 export const motor: Asset = {
   id: 'motor-moinho-001',
@@ -82,6 +82,66 @@ export const machine37: Asset = {
     },
   ],
 };
+
+function pendingMachine(id: string, number: string, position: string): Asset {
+  return {
+    id,
+    name: `Máquina ${number}`,
+    kind: 'machine',
+    tag: `M${number}`,
+    status: 'unmapped',
+    description: `Posição registrada no croqui provisório do Prédio 1 (${position}). Modelo, dimensões, módulos e dados técnicos aguardam levantamento oficial.`,
+    metadata: [
+      { label: 'Localização', value: position },
+      { label: 'Modelo', value: 'A confirmar' },
+      { label: 'Levantamento', value: 'Pendente' },
+    ],
+  };
+}
+
+export const buildingMachines: Asset[] = [
+  machine37,
+  pendingMachine('m15', '15', 'Coluna central · setor superior'),
+  pendingMachine('m9', '9', 'Coluna direita · setor superior'),
+  pendingMachine('m11', '11', 'Coluna esquerda · setor central'),
+  pendingMachine('m38', '38', 'Coluna central · setor central'),
+  pendingMachine('m16', '16', 'Coluna direita · setor central'),
+  pendingMachine('m17', '17', 'Coluna esquerda · setor inferior'),
+  pendingMachine('m10', '10', 'Coluna central · setor inferior'),
+  pendingMachine('m32', '32', 'Coluna direita · setor inferior superior'),
+  pendingMachine('m12', '12', 'Coluna direita · setor inferior inferior'),
+];
+
+export const building1: Asset = {
+  id: 'building-1',
+  name: 'Prédio 1',
+  kind: 'building',
+  status: 'attention',
+  description: 'Mapa geral provisório baseado no croqui de campo. As posições relativas estão registradas; medidas, formatos e rotas oficiais ainda serão atualizados.',
+  children: buildingMachines,
+};
+
+export const pilotPlant: Asset = {
+  id: 'pilot-plant',
+  name: 'Planta piloto',
+  kind: 'plant',
+  status: 'attention',
+  description: 'Estrutura inicial de navegação física da fábrica.',
+  children: [building1],
+};
+
+export const buildingLayout: BuildingMachineLayout[] = [
+  { assetId: 'm37', column: 1, row: 1, hasFilter: true, packagers: 2 },
+  { assetId: 'm15', column: 2, row: 1, hasFilter: true, packagers: 1 },
+  { assetId: 'm9', column: 3, row: 1, hasFilter: true, packagers: 1 },
+  { assetId: 'm11', column: 1, row: 2, packagers: 1 },
+  { assetId: 'm38', column: 2, row: 2, packagers: 1 },
+  { assetId: 'm16', column: 3, row: 2, packagers: 1 },
+  { assetId: 'm17', column: 1, row: 3, packagers: 0 },
+  { assetId: 'm10', column: 2, row: 3, packagers: 0 },
+  { assetId: 'm32', column: 3, row: 3, packagers: 0, compact: true },
+  { assetId: 'm12', column: 3, row: 3, packagers: 0, compact: true },
+];
 
 export const panels: PanelSummary[] = [
   {

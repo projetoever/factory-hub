@@ -40,11 +40,10 @@ export function TopBar({ onToggleNavigation }: TopBarProps) {
           <span className="avatar"><UserRound size={17} /></span>
           <span className="profile-copy">
             <strong>Administrador</strong>
-            <small>Piloto M37</small>
+            <small>Piloto Prédio 1</small>
           </span>
         </button>
       </div>
     </header>
   );
 }
-

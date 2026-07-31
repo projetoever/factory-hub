@@ -3,18 +3,60 @@ import { AssetKind, DataStatus, PrismaClient } from '@prisma/client';
 const prisma = new PrismaClient();
 
 async function main() {
+  const plant = await prisma.asset.upsert({
+    where: { externalId: 'pilot-plant' },
+    update: {},
+    create: {
+      externalId: 'pilot-plant',
+      name: 'Planta piloto',
+      kind: AssetKind.PLANT,
+      dataStatus: DataStatus.DEMONSTRATIVE,
+      description: 'Estrutura inicial de navegação física da fábrica.',
+    },
+  });
+
+  const building = await prisma.asset.upsert({
+    where: { externalId: 'building-1' },
+    update: { parentId: plant.id },
+    create: {
+      externalId: 'building-1',
+      name: 'Prédio 1',
+      kind: AssetKind.BUILDING,
+      dataStatus: DataStatus.DEMONSTRATIVE,
+      parentId: plant.id,
+      description: 'Layout vertical provisório baseado no croqui de campo.',
+    },
+  });
+
   const machine = await prisma.asset.upsert({
     where: { externalId: 'm37' },
-    update: {},
+    update: { parentId: building.id },
     create: {
       externalId: 'm37',
       name: 'Máquina 37',
       tag: 'M37',
       kind: AssetKind.MACHINE,
       dataStatus: DataStatus.PARTIAL,
+      parentId: building.id,
       description: 'Primeira máquina demonstrativa do Factory Hub.',
     },
   });
+
+  for (const number of ['15', '9', '11', '38', '16', '17', '10', '32', '12']) {
+    await prisma.asset.upsert({
+      where: { externalId: `m${number}` },
+      update: { parentId: building.id },
+      create: {
+        externalId: `m${number}`,
+        name: `Máquina ${number}`,
+        tag: `M${number}`,
+        kind: AssetKind.MACHINE,
+        dataStatus: DataStatus.PENDING,
+        parentId: building.id,
+        description: 'Posição registrada; dados técnicos aguardam levantamento oficial.',
+      },
+    });
+  }
 
   const maker = await prisma.asset.upsert({
     where: { externalId: 'maker' },
@@ -92,4 +134,3 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
-

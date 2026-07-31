@@ -1,5 +1,6 @@
 import {
   Box,
+  Building2,
   ChevronDown,
   ChevronRight,
   CircuitBoard,
@@ -23,6 +24,8 @@ interface AssetTreeProps {
 }
 
 const iconMap = {
+  'pilot-plant': Factory,
+  'building-1': Building2,
   m37: Factory,
   filtro: Filter,
   maker: Settings2,
@@ -46,7 +49,13 @@ function TreeItem({
   onSelect: (assetId: string) => void;
 }) {
   const Icon = iconMap[asset.id as keyof typeof iconMap] ?? Box;
-  const expanded = asset.id === 'm37' || asset.id === 'maker' || asset.id === 'alimentacao-materia-prima';
+  const expanded = [
+    'pilot-plant',
+    'building-1',
+    'm37',
+    'maker',
+    'alimentacao-materia-prima',
+  ].includes(asset.id);
 
   return (
     <li>
@@ -108,6 +117,14 @@ export function AssetTree({
         <div className="view-switcher" aria-label="Alternar visualização">
           <button
             type="button"
+            className={view === 'building' ? 'active' : ''}
+            onClick={() => onChangeView('building')}
+          >
+            <Building2 size={16} />
+            Prédio
+          </button>
+          <button
+            type="button"
             className={view === 'machine' ? 'active' : ''}
             onClick={() => onChangeView('machine')}
           >
@@ -135,11 +152,10 @@ export function AssetTree({
           <span className="pulse-dot" />
           <div>
             <strong>Dados demonstrativos</strong>
-            <small>Base 0.1 · estrutura validável</small>
+            <small>Base 0.2 · layout provisório</small>
           </div>
         </div>
       </aside>
     </>
   );
 }
-

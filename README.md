@@ -1,9 +1,21 @@
 # Factory Hub
 
-Base 0.1 de uma plataforma industrial para navegar pela fábrica, localizar ativos e
+Base 0.2 de uma plataforma industrial para navegar pela fábrica, localizar ativos e
 organizar informações técnicas no contexto físico da máquina.
 
-O primeiro mapa representa a Máquina 37 e prioriza:
+O sistema inicia no mapa geral provisório do **Prédio 1**, baseado no croqui de
+campo, e permite avançar até o detalhamento da Máquina 37.
+
+O mapa do prédio registra:
+
+- três colunas de máquinas alinhadas verticalmente;
+- coluna esquerda: M37, M11 e M17;
+- coluna central: M15, M38 e M10;
+- coluna direita: M9, M16, M32 e M12;
+- filtros superiores, embaladoras, corredores e acessos indicados no croqui;
+- M37 navegável e fichas de levantamento pendente nas demais máquinas.
+
+O mapa detalhado da Máquina 37 prioriza:
 
 - visão geral de Filtro, Maker, Embaladora 1 e Embaladora 2;
 - silhueta funcional inspirada em linhas Haina para fraldas e absorventes;
@@ -18,6 +30,8 @@ relações reais serão inseridos a partir de fotos, documentos e diagramas ofic
 O modelo Haina instalado na planta também permanece **a confirmar**. As referências
 visuais e os limites do desenho estão documentados em
 [`docs/HAINA-REFERENCE.md`](docs/HAINA-REFERENCE.md).
+As regras do mapa provisório do prédio estão em
+[`docs/BUILDING-1-MAP.md`](docs/BUILDING-1-MAP.md).
 
 ## Direção visual conceitual
 
@@ -66,6 +80,13 @@ npm run dev:api
 
 Health check: `http://localhost:3002/health`.
 
+Endpoints iniciais:
+
+- `GET /api/factory-map`
+- `GET /api/buildings/building-1/map`
+- `GET /api/machines/m37/map`
+- `GET /api/panels`
+
 ## Validar
 
 ```bash
@@ -74,6 +95,7 @@ npm run check
 
 ## Estado do piloto
 
-A versão `0.1.0` entrega a base navegável. O editor administrativo aparece como
+A versão `0.2.0` entrega o mapa geral do Prédio 1 e preserva a base navegável da
+M37. O editor administrativo aparece como
 uma fundação de interface; persistência de layouts, arrastar e soltar, histórico
 de versões e autenticação entram nas próximas etapas.

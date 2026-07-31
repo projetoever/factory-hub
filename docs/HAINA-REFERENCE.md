@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Orientar o desenho funcional da Máquina 37 sem apresentar a base 0.1 como planta
+Orientar o desenho funcional da Máquina 37 sem apresentar o mapa demonstrativo como planta
 mecânica, layout dimensional ou diagrama oficial da Evergreen.
 
 ## Fontes do fabricante consultadas

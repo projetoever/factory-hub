@@ -16,6 +16,8 @@ interface DetailsPanelProps {
 }
 
 const kindLabels: Record<Asset['kind'], string> = {
+  plant: 'Planta',
+  building: 'Prédio',
   machine: 'Máquina',
   module: 'Módulo',
   area: 'Área',
@@ -115,4 +117,3 @@ export function DetailsPanel({ asset, panel, onClose }: DetailsPanelProps) {
     </aside>
   );
 }
-
